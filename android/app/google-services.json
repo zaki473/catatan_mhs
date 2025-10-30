@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "610413016929",
+    "project_id": "notesmhs",
+    "storage_bucket": "notesmhs.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:610413016929:android:1c9224d96cf2dd578d3720",
+        "android_client_info": {
+          "package_name": "com.company.notes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1qkE8fy4wMGMYBKPBDU7DHxUHQSHro4E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:610413016929:android:13a3f1b17494297c8d3720",
+        "android_client_info": {
+          "package_name": "com.example.catatan_harian"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1qkE8fy4wMGMYBKPBDU7DHxUHQSHro4E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
