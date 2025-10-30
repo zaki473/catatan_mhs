@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart'; // Tambahkan package 'intl' untuk format tanggal
+import 'package:intl/intl.dart';
 import '../models/note_model.dart';
 import '../services/note_service.dart';
+import '../services/auth_service.dart';
 import 'add_note_page.dart';
 import 'edit_note_page.dart';
 
@@ -11,6 +12,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NoteService noteService = NoteService();
+    final AuthService auth = AuthService();
 
     return Scaffold(
       backgroundColor: Colors.teal.shade50, // Latar belakang yang lembut
@@ -25,6 +27,23 @@ class HomePage extends StatelessWidget {
         backgroundColor: Colors.teal,
         centerTitle: true,
         elevation: 4, // Menambah bayangan pada AppBar
+        actions: [
+          IconButton(
+            tooltip: 'Login / Logout',
+            icon: Icon(auth.currentUser == null ? Icons.login : Icons.logout),
+            onPressed: () async {
+              if (auth.currentUser == null) {
+                Navigator.pushNamed(context, '/login');
+              } else {
+                await auth.logout();
+                // Pastikan semua route sebelumnya dihapus agar pengguna diarahkan ke login
+                if (context.mounted) {
+                  Navigator.pushNamedAndRemoveUntil(context, '/login', (r) => false);
+                }
+              }
+            },
+          ),
+        ],
       ),
       body: StreamBuilder<List<NoteModel>>(
         stream: noteService.getNotes(),
